@@ -1,0 +1,120 @@
+<main class="stage">
+  <h1 class="headline">This is a <mark>toast.</mark></h1>
+
+  <div class="dock">
+    <section class="group">
+      <h2>Morph</h2>
+      <div class="row">
+        <button type="button" class="chip chip-primary" (click)="book()">Booking Confirmed</button>
+        <button type="button" class="chip" (click)="book(true)">Payment Failed</button>
+        <button type="button" class="chip" (click)="saveChanges()">Changes Saved</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Every state</h2>
+      <div class="row">
+        @for (state of states; track state) {
+          <button
+            type="button"
+            class="chip"
+            [class.is-active]="activeState() === state"
+            (click)="showState(state)"
+          >
+            {{ state }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Buttons inside</h2>
+      <div class="row">
+        <button type="button" class="chip" (click)="uploadFile()">Upload file</button>
+        <button type="button" class="chip" (click)="stack()">Stack 3</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Timing</h2>
+      <div class="row">
+        <button type="button" class="chip" (click)="expandLatest()">Expand now</button>
+        <button type="button" class="chip" (click)="collapseLatest()">Collapse now</button>
+        <button type="button" class="chip" (click)="clearAll()">Clear</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Position</h2>
+      <div class="row">
+        @for (option of positions; track option) {
+          <button
+            type="button"
+            class="chip chip-small"
+            [class.is-active]="position() === option"
+            (click)="position.set(option)"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Custom toast body: a flight row with a sparkline. -->
+<ng-template #flightCard>
+  <div class="flight">
+    <div class="flight-head">
+      <span class="airline"
+        >UNITED
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+        </svg>
+      </span>
+      <span class="flight-number">UA13A</span>
+    </div>
+    <div class="route">
+      <span>DEL</span>
+      <svg class="sparkline" viewBox="0 0 200 56" aria-hidden="true">
+        <defs>
+          <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#22c55e" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#22c55e" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          class="spark-area"
+          d="M2 52 C 40 52, 60 8, 100 8 L100 54 L2 54 Z"
+          fill="url(#spark-fill)"
+        />
+        <path
+          class="spark-line"
+          d="M2 52 C 40 52, 60 8, 100 8"
+          fill="none"
+          stroke="#22c55e"
+          stroke-width="2"
+        />
+        <path
+          class="spark-rest"
+          d="M100 8 C 140 8, 160 52, 198 52"
+          fill="none"
+          stroke="#22c55e"
+          stroke-width="1.6"
+          stroke-dasharray="4 5"
+        />
+        <circle cx="100" cy="8" r="3.5" fill="#22c55e" />
+      </svg>
+      <span>SFO</span>
+    </div>
+  </div>
+</ng-template>

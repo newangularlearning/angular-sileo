@@ -1,0 +1,170 @@
+:root {
+  --toast-state-success: oklch(0.723 0.219 142.136);
+  --toast-state-error: oklch(0.637 0.237 25.331);
+  --toast-state-warning: oklch(0.795 0.184 86.047);
+  --toast-state-info: oklch(0.685 0.169 237.323);
+  --toast-state-action: oklch(0.623 0.214 259.815);
+  --toast-state-loading: oklch(0.556 0 0);
+}
+
+.toast {
+  --toast-width: 350px;
+  --toast-height: 40px;
+  --toast-duration: 600ms;
+  --toast-state: var(--toast-state-success);
+  --toast-description-color: #525252;
+
+  position: relative;
+  display: block;
+  width: var(--toast-width);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  visibility: hidden;
+  font:
+    500 13px/1.45 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.toast.is-ready {
+  visibility: visible;
+}
+.toast-state-success {
+  --toast-state: var(--toast-state-success);
+}
+.toast-state-error {
+  --toast-state: var(--toast-state-error);
+}
+.toast-state-warning {
+  --toast-state: var(--toast-state-warning);
+}
+.toast-state-info {
+  --toast-state: var(--toast-state-info);
+}
+.toast-state-action {
+  --toast-state: var(--toast-state-action);
+}
+.toast-state-loading {
+  --toast-state: var(--toast-state-loading);
+}
+
+.toast-surface {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.toast.is-dragging {
+  cursor: grabbing;
+}
+
+.toast-shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+/* ---- pill ---- */
+.toast-head {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--toast-height);
+  overflow: hidden;
+}
+.toast-head-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 10px;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+.toast-head-content.is-hidden {
+  opacity: 0;
+}
+
+.toast-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--toast-state);
+  background: color-mix(in oklab, var(--toast-state) 18%, transparent);
+}
+.toast-title {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--toast-state);
+}
+
+/* ---- body ---- */
+.toast-body {
+  position: absolute;
+  left: 0;
+  width: var(--toast-width);
+  overflow: hidden;
+}
+.toast-body-content {
+  width: var(--toast-width);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+.toast-description {
+  margin: 0;
+  color: var(--toast-description-color);
+  font-size: 13px;
+  font-weight: 400;
+}
+.toast-button {
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--toast-state);
+  background: color-mix(in oklab, var(--toast-state) 14%, transparent);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.toast-button:hover {
+  background: color-mix(in oklab, var(--toast-state) 22%, transparent);
+}
+.toast-button:focus-visible {
+  outline: 2px solid var(--toast-state);
+  outline-offset: 2px;
+}
+
+/* ---- themes for dark fills (opt-in through `styles`) ---- */
+.toast-desc-on-dark {
+  --toast-description-color: rgba(255, 255, 255, 0.62);
+}
+.toast-title-on-dark {
+  letter-spacing: 0.005em;
+}
+.toast-badge-on-dark {
+  background: color-mix(in oklab, var(--toast-state) 16%, #171717);
+}
+.toast-button-on-dark {
+  background: color-mix(in oklab, var(--toast-state) 15%, #171717);
+}
+.toast-button-on-dark:hover {
+  background: color-mix(in oklab, var(--toast-state) 24%, #171717);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-head-content {
+    transition: none;
+  }
+}

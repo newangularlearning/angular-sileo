@@ -1,0 +1,92 @@
+<div
+  class="toast-surface"
+  [style.transform]="'translateY(' + dragY() + 'px)'"
+  [style.opacity]="surfaceOpacity()"
+>
+  <!-- Shape layer: two rounded rects merged by the goo filter. Never holds text. -->
+  <svg
+    class="toast-shapes"
+    [attr.width]="350"
+    [attr.height]="layout().totalHeight"
+    aria-hidden="true"
+  >
+    <defs>
+      <filter
+        [attr.id]="filterId"
+        x="-20%"
+        y="-80%"
+        width="140%"
+        height="260%"
+        color-interpolation-filters="sRGB"
+      >
+        <feGaussianBlur in="SourceGraphic" [attr.stdDeviation]="blur()" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
+      </filter>
+    </defs>
+    <g [attr.fill]="fill()" [attr.filter]="gooFilter()">
+      <rect
+        [attr.x]="layout().head.x"
+        [attr.y]="layout().head.y"
+        [attr.width]="layout().head.width"
+        [attr.height]="layout().head.height"
+        [attr.rx]="cornerRadius()"
+      />
+      <rect
+        [attr.x]="layout().body.x"
+        [attr.y]="layout().body.y"
+        [attr.width]="layout().body.width"
+        [attr.height]="layout().body.height"
+        [attr.rx]="bodyRadius()"
+      />
+    </g>
+  </svg>
+
+  <!-- Sharp overlay: the pill content, then the body content. -->
+  <div
+    class="toast-head"
+    [style.left.px]="layout().head.x"
+    [style.top.px]="layout().head.y"
+    [style.width.px]="layout().head.width"
+  >
+    <div #headContent class="toast-head-content" [class.is-hidden]="!headVisible()">
+      @if (options().icon !== null) {
+        <span class="toast-badge" [class]="styles().badge">
+          @if (iconTemplate(); as template) {
+            <ng-container [ngTemplateOutlet]="template" />
+          } @else if (iconText(); as text) {
+            {{ text }}
+          } @else {
+            <app-toast-icon [state]="state()" />
+          }
+        </span>
+      }
+      <span class="toast-title" [class]="styles().title">{{ options().title }}</span>
+    </div>
+  </div>
+
+  <div
+    class="toast-body"
+    [style.left.px]="layout().body.x"
+    [style.top.px]="layout().body.y"
+    [style.width.px]="layout().body.width"
+    [style.height.px]="layout().body.height"
+    [style.border-radius.px]="bodyRadius()"
+    [style.opacity]="bodyOpacity()"
+    [attr.inert]="expanded() ? null : ''"
+  >
+    <div #bodyContent class="toast-body-content" [style.margin-left.px]="-layout().body.x">
+      @if (descriptionText(); as text) {
+        <p class="toast-description" [class]="styles().description">{{ text }}</p>
+      } @else if (descriptionTemplate(); as template) {
+        <div class="toast-description" [class]="styles().description">
+          <ng-container [ngTemplateOutlet]="template" />
+        </div>
+      }
+      @if (options().button; as button) {
+        <button type="button" class="toast-button" [class]="styles().button" (click)="runButton()">
+          {{ button.title }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

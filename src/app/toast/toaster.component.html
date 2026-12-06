@@ -1,0 +1,12 @@
+@for (lane of lanes(); track lane.position) {
+  <section
+    class="toaster-lane"
+    [class]="'toaster-lane-' + lane.position"
+    [style.padding]="padding()"
+    [attr.aria-label]="'Notifications ' + lane.position"
+  >
+    @for (toast of lane.toasts; track toast.id) {
+      <app-toast [toast]="toast" [defaults]="options()" />
+    }
+  </section>
+}
